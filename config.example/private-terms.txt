@@ -1,0 +1,14 @@
+# Private terms for `npm run check:public` (scripts/check-public.mjs).
+#
+# List here what must never appear in a publishable file: your name, your user name, your
+# employer, clients, colleagues, internal project names. Your copy in config/ is gitignored.
+#
+# One term per line:
+#   plain line        = case-insensitive substring
+#   /pattern/flags    = JavaScript regular expression (no flags = case-sensitive)
+# Blank lines and lines starting with # are skipped.
+#
+# Examples (remove the leading "# " to use one):
+# acme corp
+# /\bACME\b/
+# /jane[ ._-]?doe/i

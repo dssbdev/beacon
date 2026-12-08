@@ -1,0 +1,31 @@
+# deps / build
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# private: personal configuration and working docs never enter the repo
+# (config.example/ is the committed starting point for config/)
+/config/
+/docs/
+
+# env
+.env*
+!.env.example
+
+# local data: database files and dumps (drizzle/ migrations are committed)
+data/*
+!data/.gitkeep
+*.db
+*.db-wal
+*.db-shm
+*.dump
+*.sql.gz
+/*.sql
+.backup/
+
+# misc
+.DS_Store
+npm-debug.log*

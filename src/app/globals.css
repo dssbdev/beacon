@@ -1,0 +1,479 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* The design language: one warm-neutral canvas shared by the sidebar and the page; white
+   surfaces float on it with a soft shadow instead of borders; charcoal for primary actions,
+   brand green for "you are here" and the one positive action; tinted tones carry status and
+   colour the friendly bits (icon tiles, avatars, hero banners, insight boxes). Every card ends
+   in a sentence that says what it means. */
+:root {
+  --background: #f4f3f0;
+  --foreground: #262625;
+  --card: #ffffff;
+  --card-foreground: #262625;
+  --popover: #ffffff;
+  --popover-foreground: #262625;
+  --primary: #363635;
+  --primary-foreground: #ffffff;
+  --secondary: #ecebe8;
+  --secondary-foreground: #262625;
+  --muted: #efeeea;
+  --muted-foreground: #6f6e6a;
+  --accent: #f1f0ed;
+  --accent-foreground: #262625;
+  --destructive: #cf3d38;
+  --destructive-foreground: #ffffff;
+  --border: #ebe9e5;
+  --input: #dcdad5;
+  --ring: #58b74c;
+  --radius: 0.625rem;
+  --brand: #7dd56f;
+  --brand-foreground: #16310f;
+  --brand-soft: #e3f3de;
+  /* Brand green dark enough to be ink: big figures and icons on white (4.1:1). */
+  --brand-ink: #2f8f2a;
+  --ink: #3a3a39;
+  --ink-foreground: #ffffff;
+  --sidebar: #f4f3f0;
+  --sidebar-foreground: #4a4946;
+
+  --tone-green-bg: #e1f2dc;
+  --tone-green-fg: #25722f;
+  --tone-amber-bg: #fcefd9;
+  --tone-amber-fg: #965609;
+  --tone-red-bg: #fce4e1;
+  --tone-red-fg: #b8322e;
+  --tone-blue-bg: #e2eafc;
+  --tone-blue-fg: #2c5cd0;
+  --tone-violet-bg: #ece6fb;
+  --tone-violet-fg: #6a42c4;
+  --tone-gray-bg: #efeeea;
+  --tone-gray-fg: #5f5e5a;
+
+  --elev-card: 0 1px 1px rgb(28 25 20 / 0.035), 0 2px 6px -1px rgb(28 25 20 / 0.05), 0 14px 26px -16px rgb(28 25 20 / 0.2);
+  --elev-raised: 0 1px 2px rgb(28 25 20 / 0.1), 0 0 0 0.5px rgb(28 25 20 / 0.04);
+  --elev-pop: 0 0 0 1px rgb(28 25 20 / 0.05), 0 10px 24px -10px rgb(28 25 20 / 0.22), 0 32px 64px -24px rgb(28 25 20 / 0.32);
+}
+
+.dark {
+  --background: #161615;
+  --foreground: #edece9;
+  --card: #1f1f1e;
+  --card-foreground: #edece9;
+  --popover: #232322;
+  --popover-foreground: #edece9;
+  --primary: #edece9;
+  --primary-foreground: #1b1b1a;
+  --secondary: #2a2a28;
+  --secondary-foreground: #edece9;
+  --muted: #2a2a28;
+  --muted-foreground: #a09f9a;
+  --accent: #2b2b29;
+  --accent-foreground: #edece9;
+  --destructive: #ef6a63;
+  --destructive-foreground: #1b1b1a;
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.15);
+  --ring: #7dd56f;
+  --brand: #7dd56f;
+  --brand-foreground: #12290c;
+  --brand-soft: rgb(125 213 111 / 0.14);
+  --brand-ink: #8adb7e;
+  --ink: #3b3b39;
+  --ink-foreground: #ffffff;
+  --sidebar: #161615;
+  --sidebar-foreground: #b3b2ad;
+
+  --tone-green-bg: rgb(125 213 111 / 0.15);
+  --tone-green-fg: #8adb7e;
+  --tone-amber-bg: rgb(240 170 70 / 0.15);
+  --tone-amber-fg: #f0b35c;
+  --tone-red-bg: rgb(240 100 92 / 0.16);
+  --tone-red-fg: #f4908a;
+  --tone-blue-bg: rgb(110 150 245 / 0.17);
+  --tone-blue-fg: #94b3f8;
+  --tone-violet-bg: rgb(160 130 240 / 0.17);
+  --tone-violet-fg: #bba6f4;
+  --tone-gray-bg: rgb(255 255 255 / 0.08);
+  --tone-gray-fg: #aeada8;
+
+  --elev-card: 0 0 0 1px rgb(255 255 255 / 0.05), 0 12px 24px -16px rgb(0 0 0 / 0.7);
+  --elev-raised: 0 1px 2px rgb(0 0 0 / 0.5), 0 0 0 0.5px rgb(255 255 255 / 0.06);
+  --elev-pop: 0 0 0 1px rgb(255 255 255 / 0.07), 0 24px 64px -20px rgb(0 0 0 / 0.8);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --shadow-card: var(--elev-card);
+  --shadow-raised: var(--elev-raised);
+  --shadow-pop: var(--elev-pop);
+  --font-sans: var(--font-inter), "Inter", "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--foreground) 16%, transparent) transparent;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-optical-sizing: auto;
+  }
+  ::selection {
+    background-color: var(--brand-soft);
+  }
+}
+
+/* Date format setting (sidebar toggle). A date renders both forms: .due-smart shows by default;
+   under html.ddmm it hides and .due-ddmm (rendered with the `hidden` utility) shows instead. */
+html.ddmm .due-smart {
+  display: none;
+}
+html.ddmm .due-ddmm {
+  display: inline;
+}
+
+/* Entrance of the side panel and of overlays. There is no exit animation: closing is a route
+   change, which unmounts them at once. */
+@keyframes panel-in {
+  from {
+    transform: translateX(32px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.panel-enter {
+  animation: panel-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.overlay-enter {
+  animation: overlay-in 0.18s ease-out;
+}
+
+/* The shared recipes. They sit in the components layer, so a utility at the call site
+   overrides them (ui-list-row py-2, ui-meta text-[12.5px]).
+
+   Control scale: header and filter controls are 32px tall (h-8; segmented items are 26px inside
+   a 3px pad). Type ramp: page title 24 medium, card title 15 medium, rows and body 14, control
+   text 13, meta 12.5, micro labels (table, form and weekday headers) 12, pills 11, big figures
+   22 to 30. Weight tops out at medium (500). Borderless inline editors may go smaller; any
+   bordered button, select, input or segmented control matches this scale.
+   Radii: cards 20, callouts, heroes and popovers 16, inset rows 14, controls 10, pills 6. */
+@layer components {
+  /* Surfaces. A card floats (shadow, no border); an inset row sits inside a surface (hairline
+     border, no shadow). A card is never nested in a card. */
+  .ui-card,
+  .ui-card-ink {
+    @apply rounded-[20px] shadow-card;
+  }
+  .ui-card {
+    @apply bg-card;
+  }
+  .ui-card-ink {
+    @apply bg-ink text-ink-foreground;
+  }
+  .ui-row-card {
+    @apply rounded-[14px] border bg-card;
+  }
+  /* The parts of a flush card (content edge to edge, lists with hairlines): its header, the
+     sentence that closes it, an empty state inside it. Each carries the card's 20px gutter. */
+  .ui-flush-head {
+    @apply px-5 pb-3 pt-5;
+  }
+  .ui-flush-note {
+    @apply border-t px-5 py-3;
+  }
+  .ui-flush-empty {
+    @apply mx-5 mb-5;
+  }
+  .ui-flush-callout {
+    @apply mx-5 mb-5 mt-3;
+  }
+  /* A row of a flush list: one line, the card's gutter, a soft wash on hover. Vertical padding
+     is the call site's. ui-row-hover is the wash alone, for rows with a layout of their own. */
+  .ui-list-row {
+    @apply flex items-center gap-3 px-5;
+  }
+  .ui-list-row,
+  .ui-row-hover {
+    @apply transition-colors hover:bg-accent/50;
+  }
+  /* The muted line of facts under or beside a title (project, dates, counts). */
+  .ui-meta {
+    @apply flex items-center gap-1.5 text-[12px] text-muted-foreground;
+  }
+  /* Icon tiles. Charcoal (ui-tile) is the identity of a card header, one per header. Soft
+     (ui-tile-soft) says what kind of thing a stat or a row is: pair it with a tone-* class. */
+  .ui-tile,
+  .ui-tile-soft {
+    @apply inline-flex size-7 shrink-0 items-center justify-center rounded-[9px];
+  }
+  .ui-tile {
+    @apply bg-ink text-ink-foreground;
+  }
+  .ui-tile > svg,
+  .ui-tile-soft > svg {
+    @apply size-4;
+  }
+  .ui-tile-lg {
+    @apply size-9 rounded-[11px];
+  }
+  .ui-tile-lg > svg {
+    @apply size-[18px];
+  }
+  /* Text input and native select: one field recipe. The select has the fixed control height
+     and its own chevron. */
+  .ui-input,
+  .ui-select {
+    @apply rounded-[10px] border border-input bg-card text-[13px] outline-none transition-shadow focus:border-ring focus:ring-2 focus:ring-ring/25;
+  }
+  .ui-input {
+    @apply w-full px-2.5 py-1.5 placeholder:text-muted-foreground/60;
+  }
+  .ui-select {
+    @apply h-8 cursor-pointer appearance-none pl-2.5 pr-7;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8984' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5 12 15.5 18 9.5'/%3E%3C/svg%3E");
+    background-position: right 7px center;
+    background-repeat: no-repeat;
+    background-size: 14px;
+  }
+  /* Buttons: secondary (white, hairline), primary (charcoal), brand (green: the one positive
+     action on a surface, at most one per view). */
+  .ui-btn,
+  .ui-btn-primary,
+  .ui-btn-brand {
+    @apply inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[10px] text-[13px] font-medium whitespace-nowrap;
+  }
+  .ui-btn {
+    @apply border border-input bg-card px-3 transition-colors hover:bg-accent;
+  }
+  .ui-btn-primary {
+    @apply bg-primary px-3.5 text-primary-foreground transition-colors hover:bg-primary/88;
+  }
+  .ui-btn-brand {
+    @apply bg-brand px-3.5 text-brand-foreground transition-[filter] hover:brightness-95;
+  }
+  /* Quiet text link with an arrow: "All tasks →" in a card header or footer. */
+  .ui-link {
+    @apply inline-flex items-center gap-1 text-[12.5px] text-muted-foreground transition-colors hover:text-foreground;
+  }
+  /* Status badge: pair it with a tone-* class. Its figures are tabular. */
+  .ui-pill {
+    @apply inline-flex items-center gap-1 rounded-[6px] px-1.5 py-px text-[11px] font-medium leading-[17px] whitespace-nowrap tabular-nums;
+  }
+  /* Count badge next to a title, or inside a tab or a chip. */
+  .ui-count {
+    @apply inline-flex h-[18px] min-w-[20px] items-center justify-center rounded-[6px] bg-muted px-1 text-[11px] font-medium tabular-nums text-muted-foreground;
+  }
+  /* Segmented control (List/Board, board modes, ranges): 32px tall like ui-btn. */
+  .ui-seg {
+    @apply inline-flex h-8 items-center gap-0.5 rounded-[10px] bg-muted p-[3px];
+  }
+  .ui-seg-item {
+    @apply inline-flex h-[26px] cursor-pointer items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground;
+  }
+  .ui-seg-item > svg {
+    @apply size-3.5;
+  }
+  .ui-seg-active {
+    @apply bg-card text-foreground shadow-raised;
+  }
+  .ui-seg-active .ui-count {
+    @apply bg-ink text-ink-foreground;
+  }
+  /* Filter chip (a facet that toggles): outlined, charcoal when on. */
+  .ui-chip {
+    @apply inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-input px-3 text-[13px] whitespace-nowrap text-foreground/80 transition-colors hover:bg-card hover:text-foreground;
+  }
+  .ui-chip-active {
+    @apply border-primary bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground;
+  }
+  .ui-chip-active .ui-count {
+    @apply bg-white/20 text-primary-foreground dark:bg-black/15;
+  }
+  /* Square icon button with a hover wash (chevrons, pin, close, delete), sized like the h-8 controls. */
+  .ui-icon-btn {
+    @apply inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[10px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground;
+  }
+  /* One-line empty state: a soft well. */
+  .ui-empty {
+    @apply rounded-[14px] bg-muted/55 px-4 py-5 text-center text-[13px] text-muted-foreground;
+  }
+  /* Insight or warning banner: pair it with a tone-* class. */
+  .ui-callout {
+    @apply flex items-start gap-3 rounded-[16px] px-4 py-3 text-[13px] leading-relaxed;
+  }
+  /* The sentence that closes a card: what the numbers above mean. */
+  .ui-note {
+    @apply text-[12.5px] leading-[18px] text-muted-foreground;
+  }
+  /* Label left, value right (side cards, panels). */
+  .ui-kv {
+    @apply flex items-baseline justify-between gap-4 py-1.5 text-[13.5px];
+  }
+  .ui-kv > :first-child {
+    @apply min-w-0 truncate text-muted-foreground;
+  }
+  .ui-kv > :last-child {
+    @apply shrink-0 tabular-nums;
+  }
+  /* The headline number of a card. */
+  .ui-figure {
+    @apply text-[30px] font-medium leading-none tracking-tight tabular-nums;
+  }
+  /* Outlined mini figure (three in a row above a chart). */
+  .ui-minibox {
+    @apply flex min-w-0 flex-1 flex-col items-center justify-center rounded-[14px] border px-2 py-2.5 text-center;
+  }
+  /* Divider between the days or groups of a flush list: muted band, label left, count right. */
+  .ui-group-row {
+    @apply flex items-center gap-2 border-t bg-muted/45 px-5 py-1.5 text-[12.5px] text-muted-foreground;
+  }
+  /* Thin progress track; the fill is a child with an inline width. */
+  .ui-meter {
+    @apply h-1.5 overflow-hidden rounded-full bg-muted;
+  }
+  .ui-meter > * {
+    @apply block h-full rounded-full bg-brand;
+  }
+  /* One bar split into parts with 2px gaps (status mix, composition); each part is a child with
+     an inline width. */
+  .ui-segbar {
+    @apply flex h-2 gap-[2px] overflow-hidden rounded-full bg-muted;
+  }
+  /* Key cap in a keyboard hint. */
+  .ui-kbd {
+    @apply inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-[5px] bg-muted px-1 font-sans text-[10.5px] font-medium leading-none text-muted-foreground shadow-[inset_0_-1px_0_var(--border)];
+  }
+  /* A setting in the sidebar footer (theme, date format): a quiet full-width button. */
+  .ui-rail-toggle {
+    @apply flex h-[34px] w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-2.5 text-[13.5px] text-sidebar-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground;
+  }
+  /* Calendar chip, in two layers. cal-shell is the link: an opaque card-coloured box, so grid
+     hairlines never show through the tint and the hover filter has something to darken.
+     cal-chip is the fill inside it; the project colour comes as an inline background. */
+  .cal-shell {
+    @apply block overflow-hidden rounded-[6px] bg-card transition-[filter] hover:brightness-95 dark:hover:brightness-125;
+  }
+  .cal-chip {
+    @apply flex h-full w-full cursor-pointer items-center gap-1 truncate px-1.5 py-[2.5px] text-left text-[12.5px] leading-snug text-foreground;
+  }
+  /* Hatched fill (weekends, "came in" bars): a texture drawn in the element's text colour.
+     cal-weekend is a weekend cell of a calendar, whose text colour only feeds the hatch. */
+  .ui-hatch,
+  .cal-weekend {
+    background-image: repeating-linear-gradient(135deg, color-mix(in srgb, currentColor 22%, transparent) 0 1.5px, transparent 1.5px 5px);
+  }
+  .cal-weekend {
+    @apply text-foreground/25 dark:text-foreground/15;
+  }
+
+  /* Tones: the only status colours. Background and text together, for ui-pill, ui-callout,
+     ui-tile-soft and ui-count. */
+  .tone-green {
+    background-color: var(--tone-green-bg);
+    color: var(--tone-green-fg);
+  }
+  .tone-amber {
+    background-color: var(--tone-amber-bg);
+    color: var(--tone-amber-fg);
+  }
+  .tone-red {
+    background-color: var(--tone-red-bg);
+    color: var(--tone-red-fg);
+  }
+  .tone-blue {
+    background-color: var(--tone-blue-bg);
+    color: var(--tone-blue-fg);
+  }
+  .tone-violet {
+    background-color: var(--tone-violet-bg);
+    color: var(--tone-violet-fg);
+  }
+  .tone-gray {
+    background-color: var(--tone-gray-bg);
+    color: var(--tone-gray-fg);
+  }
+  /* A tone as text colour only (a due date, an inline warning). */
+  .text-tone-green {
+    color: var(--tone-green-fg);
+  }
+  .text-tone-amber {
+    color: var(--tone-amber-fg);
+  }
+  .text-tone-red {
+    color: var(--tone-red-fg);
+  }
+  .text-tone-blue {
+    color: var(--tone-blue-fg);
+  }
+  .text-tone-violet {
+    color: var(--tone-violet-fg);
+  }
+  .text-tone-gray {
+    color: var(--tone-gray-fg);
+  }
+  /* A tone as a solid fill (meter fills, legend swatches, solid icon badges). */
+  .fill-tone-green {
+    background-color: var(--tone-green-fg);
+  }
+  .fill-tone-amber {
+    background-color: var(--tone-amber-fg);
+  }
+  .fill-tone-red {
+    background-color: var(--tone-red-fg);
+  }
+  .fill-tone-blue {
+    background-color: var(--tone-blue-fg);
+  }
+  .fill-tone-violet {
+    background-color: var(--tone-violet-fg);
+  }
+  .fill-tone-gray {
+    background-color: var(--tone-gray-fg);
+  }
+}

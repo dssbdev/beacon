@@ -1,0 +1,33 @@
+{
+  "owner": "Alex",
+  "projectTypes": [
+    { "id": "client", "label": "Client", "icon": "people", "tone": "blue" },
+    { "id": "recurring", "label": "Recurring", "icon": "repeat", "tone": "violet" },
+    { "id": "one-off", "label": "One-off", "icon": "spark", "tone": "green" },
+    { "id": "internal", "label": "Internal", "icon": "bolt", "tone": "gray" }
+  ],
+  "roles": [
+    { "id": "teammate", "label": "Teammate", "plural": "Teammates" },
+    { "id": "stakeholder", "label": "Stakeholder", "plural": "Stakeholders" },
+    { "id": "partner", "label": "Partner", "plural": "Partners" }
+  ],
+  "defaultRole": "stakeholder",
+  "linkKinds": [
+    { "id": "folder", "label": "Folder", "icon": "folder", "tone": "amber" },
+    { "id": "sheet", "label": "Sheet", "icon": "table", "tone": "green" },
+    { "id": "form", "label": "Form", "icon": "checklist", "tone": "violet" },
+    { "id": "doc", "label": "Doc", "icon": "document", "tone": "blue" },
+    { "id": "chat", "label": "Chat", "icon": "chat", "tone": "blue" },
+    { "id": "other", "label": "Other", "icon": "link", "tone": "gray" }
+  ],
+  "chatLabels": {
+    "due": "Due",
+    "steps": "Steps",
+    "links": "Links",
+    "waiting": "Waiting on",
+    "since": "since",
+    "deadlines": "Deadlines",
+    "points": "Points",
+    "chasesToday": "Today's chases"
+  }
+}
